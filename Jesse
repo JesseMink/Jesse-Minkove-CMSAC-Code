@@ -1,0 +1,94 @@
+{
+ "cells": [
+  {
+   "cell_type": "code",
+   "execution_count": 1,
+   "id": "53045674-83ce-43d9-a415-02f35671f4b7",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "import pandas as pd "
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 4,
+   "id": "d65f5304-da85-4d95-82a2-bdaf6d006183",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "df = pd.read_csv(r\"C:\\Users\\Iz_sd\\Downloads\\NFL Data.csv\")"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 6,
+   "id": "c764bccb-32d4-4c81-bf7c-4817751f5fab",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "df = df.drop_duplicates()"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 8,
+   "id": "ac1637a1-7c5c-4bbf-8604-24591390fc03",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "cols = ['Year', 'Player', 'Pick','To', 'wAV']\n",
+    "df = df[cols]"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 10,
+   "id": "de96d582-3a78-41c3-bb24-9050f814f22f",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "df = df.sort_values(by=\"Pick\")"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 12,
+   "id": "da8db1c8-769b-4c52-8642-93884a9cfb9a",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "df.to_csv(r\"C:\\Users\\Iz_sd\\Downloads\\NFL Data cleaned.csv\")"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "bcad529d-bb69-4bd7-9696-4834c04cceff",
+   "metadata": {},
+   "outputs": [],
+   "source": []
+  }
+ ],
+ "metadata": {
+  "kernelspec": {
+   "display_name": "Python 3 (ipykernel)",
+   "language": "python",
+   "name": "python3"
+  },
+  "language_info": {
+   "codemirror_mode": {
+    "name": "ipython",
+    "version": 3
+   },
+   "file_extension": ".py",
+   "mimetype": "text/x-python",
+   "name": "python",
+   "nbconvert_exporter": "python",
+   "pygments_lexer": "ipython3",
+   "version": "3.12.8"
+  }
+ },
+ "nbformat": 4,
+ "nbformat_minor": 5
+}
